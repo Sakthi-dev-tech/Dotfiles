@@ -32,6 +32,8 @@
     "ctrl-7": "tab.select:7",
     "ctrl-8": "tab.select:8",
     "ctrl-9": "tab.select:9",
+    "ctrl-h": "tab.prev",
+    "ctrl-l": "tab.next",
     "ctrl-pagedown": "tab.next",
     "ctrl-pageup": "tab.prev",
     "ctrl-tab": "tab.next",
