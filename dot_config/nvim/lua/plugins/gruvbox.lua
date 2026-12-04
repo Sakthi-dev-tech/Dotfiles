@@ -2,9 +2,11 @@ return {
     "https://gitlab.com/motaz-shokry/gruvbox.nvim",
     name = "gruvbox",
     priority = 1000,
+    dependencies = {
+        { "nvim-mini/mini.icons", opts = {} },
+        { "nvim-tree/nvim-web-devicons", opts = {} },
+    },
     config = function()
-        vim.cmd("colorscheme gruvbox-medium")
-
         require("gruvbox").setup({
             variant = "hard",
             dark_variant = "hard",
@@ -16,5 +18,7 @@ return {
                 lualine = true,
             },
         })
+
+        vim.cmd("colorscheme gruvbox")
     end,
 }
