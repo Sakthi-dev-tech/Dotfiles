@@ -34,6 +34,9 @@ return {
                     },
                 },
                 extensions = {
+                    fzf = {
+                        case_mode = "ignore_case",
+                    },
                     ["ui-select"] = {
                         require("telescope.themes").get_dropdown({}),
                     },
