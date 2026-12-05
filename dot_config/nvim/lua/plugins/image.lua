@@ -6,6 +6,18 @@ return {
     config = function(_, opts)
         local image = require("image")
 
+        if vim.env.HC_TERMINAL_ID then
+            -- shortcut: patch the internal Kitty writer until Herdr file transfers work.
+            local kitty = require("image/backends/kitty/helpers")
+            local write_graphics = kitty.write_graphics
+            kitty.write_graphics = function(config, data, chunk_size)
+                if data and config.transmit_medium == "f" then
+                    config = vim.tbl_extend("force", {}, config, { transmit_medium = "d" })
+                end
+                return write_graphics(config, data, chunk_size)
+            end
+        end
+
         local function below_reference(options)
             if options and options.namespace and options.with_virtual_padding then
                 options = vim.tbl_extend("force", {}, options, { render_offset_top = 1 })
