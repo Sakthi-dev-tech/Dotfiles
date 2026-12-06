@@ -36,7 +36,8 @@ return {
       { "<leader>f", group = "Format" },
       { "<leader>b", group = "Buffer" },
       { "<leader>d", group = "Debugger" },
-      { "<leader>j", group = "Jupyter Notebook"}
+      { "<leader>j", group = "Jupyter Notebook"},
+      {"<leader>m", desc = "Toggle oneline/multiline"}
     })
   end,
 }
