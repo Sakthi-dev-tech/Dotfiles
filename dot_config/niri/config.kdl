@@ -75,7 +75,7 @@ input {
 // The built-in laptop monitor is usually called "eDP-1".
 // Find more information on the wiki:
 // https://niri-wm.github.io/niri/Configuration:-Outputs
-// Built-in Lenovo panel: use its preferred mode and automatic position.
+// Refresh rates for all displays are selected by max-refresh.py at startup and hotplug.
 output "eDP-1" {
     // Uncomment this line to disable this output.
     // off
@@ -86,7 +86,7 @@ output "eDP-1" {
     // for the resolution.
     // If the mode is omitted altogether or is invalid, niri will pick one automatically.
     // Run `niri msg outputs` while inside a niri instance to list all outputs and their modes.
-    // mode is left automatic to use the panel's preferred resolution.
+    // Leave mode unset; max-refresh.py selects the highest advertised refresh rate.
 
     // You can use integer or fractional scale, for example use 1.5 for 150% scale.
     scale 1.6
@@ -666,6 +666,7 @@ binds {
     Mod+Shift+P { power-off-monitors; }
 }
 
+spawn-sh-at-startup "exec python3 \"${XDG_CONFIG_HOME:-$HOME/.config}/niri/max-refresh.py\""
 spawn-at-startup "noctalia"
 spawn-at-startup "chezmoi" "update" "--no-tty" "--force"
 spawn-sh-at-startup "mkdir -p ~/GoogleDrive && rclone mount gdrive: ~/GoogleDrive --vfs-cache-mode=writes --daemon"
