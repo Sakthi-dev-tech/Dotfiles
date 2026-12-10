@@ -1,0 +1,35 @@
+-- none-ls.nvim
+local null_ls = require("null-ls")
+local formatting = null_ls.builtins.formatting
+
+null_ls.setup({
+	sources = {
+		formatting.stylua.with({
+			extra_args = { "--indent-type", "Spaces", "--indent-width", "4" },
+		}),
+		formatting.prettier.with({
+			extra_args = { "--tab-width", "4", "--no-use-tabs" },
+		}),
+		formatting.black,
+		formatting.isort.with({
+			extra_args = { "--indent", "    " },
+		}),
+		formatting.clang_format.with({
+			extra_args = {
+				"--style={BasedOnStyle: LLVM, IndentWidth: 4, TabWidth: 4, UseTab: Never}",
+			},
+		}),
+
+		require("none-ls.diagnostics.eslint"),
+	},
+})
+
+vim.keymap.set("n", "<leader>ff", function()
+	local has_none_ls_formatter = require("null-ls.generators").can_run(vim.bo.filetype, null_ls.methods.FORMATTING)
+
+	vim.lsp.buf.format({
+		filter = has_none_ls_formatter and function(client)
+			return client.name == "null-ls"
+		end or nil,
+	})
+end, { desc = "Format file" })
