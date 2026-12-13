@@ -1,13 +1,19 @@
--- nvim-treesitter
-local treesitter = require("nvim-treesitter")
+return {
+  "nvim-treesitter/nvim-treesitter",
+  lazy = false,
+  build = ":TSUpdate",
+  config = function()
+    local treesitter = require("nvim-treesitter")
 
-treesitter.setup()
-treesitter.install({ "python", "typescript", "tsx", "javascript" })
+    treesitter.setup()
+    treesitter.install({ "python", "typescript", "tsx", "javascript" })
 
-vim.api.nvim_create_autocmd("FileType", {
-	pattern = { "python", "typescript", "typescriptreact", "javascriptreact" },
-	callback = function()
-		vim.treesitter.start()
-		vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
-	end,
-})
+    vim.api.nvim_create_autocmd("FileType", {
+      pattern = { "python", "typescript", "typescriptreact", "javascriptreact" },
+      callback = function()
+        vim.treesitter.start()
+        vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+      end,
+    })
+  end
+}
