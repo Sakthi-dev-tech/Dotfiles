@@ -11,7 +11,8 @@
   "sounds": {
     "enabled": true
   },
-  "font": "FantasqueSansM Nerd Font Mono",
+  "font": "VictorMono NFM",
+  "font_size": 12,
   "font_ligatures": false,
   "terminal_rtl": false,
   "terminal_line_height": 1.0,
