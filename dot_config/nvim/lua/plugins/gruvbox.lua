@@ -11,6 +11,19 @@ return {
             variant = "hard",
             dark_variant = "hard",
 
+            highlight_groups = {
+                TelescopeNormal = { fg = "fg", bg = "bg_second" },
+                TelescopeBorder = { fg = "bg4", bg = "bg_second" },
+                TelescopeResultsTitle = { fg = "fg", bg = "bg_second", bold = true },
+                TelescopePromptNormal = { fg = "fg", bg = "bg_third" },
+                -- Match Gruvbox's spelling so its border definition is replaced.
+                TelescopePromptborder = { fg = "bg4", bg = "bg_third" },
+                TelescopePromptPrefix = { fg = "red_lite", bg = "bg_third" },
+                TelescopePromptTitle = { fg = "bg_main", bg = "red_lite", bold = true },
+                TelescopePreviewTitle = { fg = "bg_main", bg = "green_lite", bold = true },
+                TelescopeMatching = { fg = "blue_lite", bold = true },
+            },
+
             enable = {
                 terminal = true,
                 migrations = true, -- Handle deprecated options automatically
