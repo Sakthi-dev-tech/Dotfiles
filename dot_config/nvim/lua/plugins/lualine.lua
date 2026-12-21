@@ -1,25 +1,32 @@
 return {
     "nvim-lualine/lualine.nvim",
-    config = function()
-        require("lualine").setup({
-            sections = {
-                lualine_a = {
-                    {
-                        "mode",
-                        fmt = function(str)
-                            return " " .. str
-                        end,
-                    },
-                },
-
-                lualine_c = {
-                    { "filename", path = 1 },
+    opts = {
+        options = {
+            theme = "auto",
+            globalstatus = true,
+            component_separators = "",
+            section_separators = { left = "", right = "" },
+        },
+        sections = {
+            lualine_a = { { "mode", icon = "" } },
+            lualine_b = {
+                { "filetype", icon_only = true, padding = { left = 1, right = 0 } },
+                "filename",
+            },
+            lualine_c = { "branch", "diff" },
+            lualine_x = { "diagnostics", { "lsp_status", icon = "" } },
+            lualine_y = {
+                {
+                    function()
+                        return vim.fn.fnamemodify(vim.fn.getcwd(), ":t")
+                    end,
+                    icon = "󰉋",
+                    cond = function()
+                        return vim.o.columns > 85
+                    end,
                 },
             },
-            option = {
-                theme = "dracula",
-                globalstatus = true,
-            },
-        })
-    end,
+            lualine_z = { { "%l/%v", icon = "" } },
+        },
+    },
 }
