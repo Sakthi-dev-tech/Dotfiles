@@ -1,5 +1,15 @@
-/opt/homebrew/bin/brew shellenv fish | source
-source /usr/share/cachyos-fish-config/cachyos-config.fish
+switch (uname)
+    case Darwin
+        if test -x /opt/homebrew/bin/brew
+            /opt/homebrew/bin/brew shellenv fish | source
+        else if test -x /usr/local/bin/brew
+            /usr/local/bin/brew shellenv fish | source
+        end
+    case Linux
+        if test -r /usr/share/cachyos-fish-config/cachyos-config.fish
+            source /usr/share/cachyos-fish-config/cachyos-config.fish
+        end
+end
 
 # overwrite greeting
 # potentially disabling fastfetch
@@ -25,21 +35,24 @@ if test -x "$HOME/anaconda3/bin/conda"
     end
 end
 
-zoxide init fish | source
-starship init fish | source
-set -gx EDITOR nvim
+if command -q zoxide
+    zoxide init fish | source
+end
+if command -q starship
+    starship init fish | source
+end
 set -gx EDITOR nvim
 set -gx VISUAL nvim
 
 # opencode
-fish_add_path /home/sakthi/.opencode/bin
+fish_add_path "$HOME/.opencode/bin"
 
 # rive
 fish_add_path ~/.rive/bin
 
 # Bun
 export BUN_INSTALL="$HOME/.bun"
-export PATH="$BUN_INSTALL/bin:$PATH"
+fish_add_path "$BUN_INSTALL/bin"
 
 # ZVM
 set -gx ZVM_INSTALL "$HOME/.zvm/self"
