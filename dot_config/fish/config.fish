@@ -1,3 +1,4 @@
+/opt/homebrew/bin/brew shellenv fish | source
 source /usr/share/cachyos-fish-config/cachyos-config.fish
 
 # overwrite greeting
@@ -7,6 +8,7 @@ source /usr/share/cachyos-fish-config/cachyos-config.fish
 # aliases
 alias vi=nvim
 alias lg=lazygit
+alias l=ls
 
 # Initialize Conda and activate its base environment on startup.
 if test -x "$HOME/miniconda3/bin/conda"
