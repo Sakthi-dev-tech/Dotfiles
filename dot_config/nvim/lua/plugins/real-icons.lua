@@ -38,7 +38,7 @@ return {
         require("real-icons").setup(opts)
     end,
     opts = {
-        backend = "auto",
+        backend = vim.env.TERM_PROGRAM == "rex" and "kitty" or "auto",
         integrations = {
             oil = true,
             lualine = true,
