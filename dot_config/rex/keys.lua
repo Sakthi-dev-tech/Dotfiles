@@ -41,7 +41,6 @@ rex.bind("ctrl+shift+'", "pane.split.down")
 rex.bind("ctrl+shift+x", "pane.close")
 rex.bind("ctrl+shift+z", "pane.zoom")
 
-rex.bind("ctrl+shift+=", "client.font.increase")
 rex.bind("ctrl+=", "client.font.increase")
 rex.bind("ctrl+-", "client.font.decrease")
 rex.bind("ctrl+0", "client.font.reset")
