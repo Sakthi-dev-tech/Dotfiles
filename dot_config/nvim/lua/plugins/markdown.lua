@@ -13,6 +13,10 @@ return {
                     name = "Obsidian Vault",
                     path = "/home/sakthi/Documents/Obsidian Vault",
                 },
+                {
+                    name = "Obsidian Vault",
+                    path = "/Users/sakthi/Documents/Obsidian Vault"
+                }
             },
             templates = {
                 folder = "999 Templates",
