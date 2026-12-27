@@ -56,6 +56,7 @@ return {
             telescope.load_extension("ui-select")
 
             vim.keymap.set("n", "<leader><space>", builtin.find_files, { desc = "Find files" })
+            vim.keymap.set("n", "<leader>sd", builtin.diagnostics, { desc = "Workspace diagnostics" })
             vim.keymap.set("n", "<leader>sg", builtin.live_grep, { desc = "Live grep" })
             vim.keymap.set("n", "<leader>gC", builtin.git_commits, { desc = "Git commits" })
         end,

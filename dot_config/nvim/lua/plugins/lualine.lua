@@ -14,7 +14,10 @@ return {
                 "filename",
             },
             lualine_c = { "branch", "diff" },
-            lualine_x = { "diagnostics", { "lsp_status", icon = "" } },
+            lualine_x = {
+                { "diagnostics", sources = { "nvim_workspace_diagnostic" } },
+                { "lsp_status", icon = "" },
+            },
             lualine_y = {
                 {
                     function()

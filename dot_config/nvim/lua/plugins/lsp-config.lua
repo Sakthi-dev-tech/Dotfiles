@@ -1,3 +1,48 @@
+-- Some servers only diagnose loaded files. Keep background buffers out of the buffer list.
+local scanned = {}
+local function load_project(root, force)
+    if not root or root == "/" or root == vim.uv.os_homedir() then return end
+    if scanned[root] and force == nil then return end
+    scanned[root] = true
+    local cmd = { "rg", "--files", "--null", "--max-filesize", "512K", "-g", "!node_modules", "-g", "!vendor" }
+    vim.system(cmd, { cwd = root }, vim.schedule_wrap(function(result)
+        if result.code > 1 then
+            scanned[root] = nil
+            vim.notify(result.stderr, vim.log.levels.WARN)
+            return
+        end
+        local supported = {}
+        for _, config in ipairs(vim.lsp.get_configs({ enabled = true })) do
+            for _, ft in ipairs(config.filetypes or {}) do supported[ft] = true end
+        end
+        local paths = {}
+        for file in result.stdout:gmatch("[^%z]+") do
+            local path = vim.fs.joinpath(root, file)
+            if supported[vim.filetype.match({ filename = path })] then
+                paths[#paths + 1] = path
+                if not force and #paths > 50 then
+                    vim.notify("Over 50 source files: use :ProjectDiagnostics! to load them all")
+                    return
+                end
+            end
+        end
+        for _, path in ipairs(paths) do
+            if vim.fn.filereadable(path) == 1 then
+                local buf = vim.fn.bufadd(path)
+                if buf > 0 and not vim.api.nvim_buf_is_loaded(buf) then
+                    local guard = vim.api.nvim_create_autocmd("SwapExists", {
+                        buffer = buf,
+                        callback = function() vim.v.swapchoice = "q" end,
+                    })
+                    local ok, err = pcall(vim.fn.bufload, buf)
+                    vim.api.nvim_del_autocmd(guard)
+                    if not ok then vim.notify("Skipped " .. path .. ": " .. err, vim.log.levels.WARN) end
+                end
+            end
+        end
+    end))
+end
+
 return {
     {
         "mason-org/mason.nvim",
@@ -25,6 +70,14 @@ return {
                 vim.lsp.config(server, { capabilities = capabilities })
             end
 
+            vim.lsp.config("pyright", {
+                before_init = function(params)
+                    -- Let Pyright push unopened-file diagnostics without a manual workspace request.
+                    params.capabilities.textDocument.diagnostic = nil
+                end,
+                settings = { python = { analysis = { diagnosticMode = "workspace" } } },
+            })
+
             vim.lsp.config("qmlls", {
                 cmd = { "qmlls6" }, -- Change to 'qmlls6' if using a specific Qt6 binary
                 filetypes = { "qml", "qmljs" },
@@ -45,10 +98,16 @@ return {
                 },
             })
 
+            vim.api.nvim_create_user_command("ProjectDiagnostics", function(opts)
+                local client = vim.lsp.get_clients({ bufnr = 0 })[1]
+                load_project(vim.fs.root(0, ".git") or (client and client.root_dir) or vim.fn.getcwd(), opts.bang)
+            end, { bang = true })
+
             vim.api.nvim_create_autocmd("LspAttach", {
                 callback = function(event)
-                    -- Enable ghost type declarations
                     local client = vim.lsp.get_client_by_id(event.data.client_id)
+                    load_project(vim.fs.root(event.buf, ".git") or (client and client.root_dir))
+
                     if client and client:supports_method("textDocument/inlayHint") then
                         vim.lsp.inlay_hint.enable(true, { bufnr = event.buf })
                     end
