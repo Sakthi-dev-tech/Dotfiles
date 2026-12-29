@@ -1,6 +1,6 @@
 return {
   base46 = {
-    theme = "tomorrow_night",
+    theme = "hiberbee",
     integrations = {
       "alpha", "bufferline", "dap", "flash", "gitsigns",
       "notify", "render-markdown", "snacks", "todo",
