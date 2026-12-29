@@ -58,3 +58,5 @@ rex.bind("ctrl+insert", "pane.copy")
 rex.bind("shift+insert", "pane.paste")
 rex.bind("ctrl+shift+v", "pane.paste")
 rex.bind("ctrl+v", "pane.paste")
+
+rex.bind("cmd+s", "pane.new_floating")
