@@ -23,7 +23,6 @@ vim.opt.number = true
 -- Line number options
 vim.opt.relativenumber = true
 vim.opt.cursorline = true
-vim.api.nvim_set_hl(0, "CursorLineNr", { fg = "#E0AF68", bold = true }) -- Set current line number highlight
 
 vim.opt.termguicolors = true
 vim.opt.clipboard = "unnamedplus"

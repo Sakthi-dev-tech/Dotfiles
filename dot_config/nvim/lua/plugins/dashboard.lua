@@ -30,6 +30,10 @@ return {
         dashboard.button("q", "󰅚  Quit", "<cmd>qa<CR>"),
       }
 
+      dashboard.section.header.opts.hl = "AlphaHeader"
+      for _, button in ipairs(dashboard.section.buttons.val) do
+        button.opts.hl = "AlphaButtons"
+      end
       alpha.setup(dashboard.config)
     end,
   },
