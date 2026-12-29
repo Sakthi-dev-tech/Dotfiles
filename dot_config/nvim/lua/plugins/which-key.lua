@@ -30,6 +30,7 @@ return {
     wk.setup(opts)
 
     wk.add({
+      { "<leader>o", group = "Obsidian" },
       { "<leader>g", group = "Goto" },
       { "<leader>s", group = "Telescope" },
       { "<leader>c", group = "Code" },
