@@ -46,6 +46,10 @@ return {
     end,
   },
   {
+    "abecodes/tabout.nvim",
+    opts = { default_tab = "<Tab>", completion = false },
+  },
+  {
     "saghen/blink.cmp",
     version = "1.*",
     dependencies = { "L3MON4D3/LuaSnip" },
@@ -54,7 +58,7 @@ return {
         preset = "default",
         ["<CR>"] = { "accept", "fallback" },
         ["<C-y>"] = { "select_and_accept", "fallback" },
-        ["<Tab>"] = false, -- Use the spaces-only mapping in vim-options.lua.
+        ["<Tab>"] = false, -- Let tabout handle Tab.
         ["<S-Tab>"] = { "snippet_backward", "fallback" },
         ["<C-n>"] = { "select_next", "fallback" },
         ["<C-p>"] = { "select_prev", "fallback" },

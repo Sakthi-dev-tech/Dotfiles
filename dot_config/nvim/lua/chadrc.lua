@@ -1,6 +1,6 @@
 return {
   base46 = {
-    theme = "flexoki",
+    theme = "kanagawa-dragon",
     integrations = {
       "alpha", "bufferline", "dap", "flash", "gitsigns",
       "notify", "render-markdown", "snacks", "todo",
