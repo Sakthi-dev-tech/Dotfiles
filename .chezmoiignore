@@ -1,4 +1,3 @@
-.config/nvim/lua/plugins/gruvbox.lua
 .config/nvim/lua/plugins/markdown.lua
 .config/nvim/lua/plugins/opencode.lua
 .config/tmux/plugins/**
